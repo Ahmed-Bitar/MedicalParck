@@ -1,0 +1,25 @@
+@model MedicalPark.Models.MedicalRecord
+
+@{
+    ViewData["Title"] = "Create Medical Record";
+}
+
+<h2>Add Medical Record</h2>
+
+<div class="form-container">
+    <form asp-action="Create" method="post">
+        <div class="form-group">
+            <label>Select Prescriptions:</label>
+            @foreach (var prescription in ViewBag.Prescriptions)
+            {
+                <div>
+                    <input type="checkbox" name="selectedPrescriptions" value="@prescription.Id" />
+                    @prescription.MedicalsName
+                </div>
+            }
+        </div>
+
+        <button type="submit" class="btn btn-success">Create</button>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </form>
+</div>

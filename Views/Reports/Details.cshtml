@@ -1,0 +1,25 @@
+@model MedicalPark.Models.Report
+
+<div class="details-container">
+    <h1>Report Details</h1>
+
+    <div class="details-item">
+        <strong>ID:</strong> @Model.Id
+    </div>
+
+    <div class="details-item">
+        <strong>Reporter Name:</strong> @Model.ReportTypes.ToString()
+    </div>
+
+    <div class="details-item">
+        <strong>Report Type:</strong> @Model.ReportTypes
+    </div>
+
+    <div class="details-item">
+        <strong>Reported On:</strong> @Model.CreatedDate.ToString("yyyy-MM-dd HH:mm")
+    </div>
+
+    <div class="text-center">
+        <a asp-action="UserIndex" class="btn">← Back to List</a>
+    </div>
+</div>

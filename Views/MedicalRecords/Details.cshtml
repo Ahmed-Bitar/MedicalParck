@@ -1,0 +1,32 @@
+
+<div class="container py-2 text-end">
+    <a asp-controller="MedicalRecords" asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
+</div>
+@model MedicalPark.Models.MedicalRecord
+
+<h2>Medical Record for @Model.PationName</h2>
+
+<div class="record-content">
+    <div class="record-label">Prescribed Medications</div>
+    <div class="record-value">
+        @if (ViewBag.DoctorMedicines != null)
+        {
+            foreach (var entry in (Dictionary<string, List<string>>)ViewBag.DoctorMedicines)
+            {
+                <div class="doctor-section">
+                    <h4>@entry.Key</h4>
+                    <ul class="medicine-list">
+                        @foreach (var med in entry.Value)
+                        {
+                            <li><i class="fas fa-pills"></i> @med</li>
+                        }
+                    </ul>
+                </div>
+            }
+        }
+        else
+        {
+            <p>No medications found.</p>
+        }
+    </div>
+</div>

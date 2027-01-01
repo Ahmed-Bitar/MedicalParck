@@ -1,0 +1,54 @@
+@model MedicalPark.Models.SurgicalOperation
+
+@{
+    ViewData["Title"] = "Edit Surgical Operation";
+}
+
+<div class="container">
+
+    <h1>Edit Surgical Operation</h1>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <label asp-for="Name"></label>
+        <input asp-for="Name" />
+
+        <label asp-for="OperationStartTime"></label>
+        <input asp-for="OperationStartTime" type="datetime-local" />
+
+        <label asp-for="DurationInMinutes"></label>
+        <input asp-for="DurationInMinutes" />
+
+        <label asp-for="CostOfOperation"></label>
+        <input asp-for="CostOfOperation" />
+
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description"></textarea>
+
+        <label asp-for="PatientId"></label>
+        <select asp-for="PatientId" asp-items="ViewBag.Patients"></select>
+
+        <label asp-for="DoctorId"></label>
+        <select asp-for="DoctorId" asp-items="ViewBag.Doctors"></select>
+
+        <label asp-for="NurseId"></label>
+        <select asp-for="NurseId" asp-items="ViewBag.Nurses"></select>
+
+        <label asp-for="RoomId"></label>
+        <select asp-for="RoomId" asp-items="ViewBag.Rooms"></select>
+
+        <label asp-for="Status"></label>
+        <select asp-for="Status"
+                asp-items="Html.GetEnumSelectList<MedicalPark.Models.Status>()">
+        </select>
+
+        <button type="submit" class="btn">Update</button>
+        <a asp-action="IndexAdmin" class="btn btn-secondary">Cancel</a>
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

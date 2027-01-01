@@ -1,0 +1,38 @@
+@model IEnumerable<MedicalPark.Models.Prescription>
+
+<a href="@Url.Action("Index", "Home")" class="btn btn-secondary" >Back</a>
+
+<div class="container mt-5">
+    <h1 class="text-center">Prescriptions</h1>
+ 
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Doctor</th>
+                <th>Patient</th>
+                <th>Sickness</th>
+                <th>Medical Name</th>
+                <th>Created Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var prescription in Model)
+            {
+                <tr>
+                    <td>@prescription.Id</td>
+                    <td>@prescription.DoctorName</td>
+                    <td>@prescription.PatientName</td>
+                    <td>@prescription.Sickness</td>
+                    <td>@prescription.MedicalsName</td>
+                    <td>@prescription.CreatedDate.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@prescription.Id" class="btn btn-details">Details</a>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

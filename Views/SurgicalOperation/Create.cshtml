@@ -1,0 +1,68 @@
+@model MedicalPark.Models.SurgicalOperation
+
+@{
+    ViewData["Title"] = "Create Surgical Operation";
+}
+
+<div class="container">
+
+    <h1>Create Surgical Operation</h1>
+
+    <form asp-action="Create" method="post">
+
+        <label asp-for="Name"></label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+
+        <label asp-for="OperationStartTime"></label>
+        <input asp-for="OperationStartTime" type="datetime-local" />
+        <span asp-validation-for="OperationStartTime" class="text-danger"></span>
+
+        <label asp-for="DurationInMinutes"></label>
+        <input asp-for="DurationInMinutes" />
+        <span asp-validation-for="DurationInMinutes" class="text-danger"></span>
+
+        <label asp-for="CostOfOperation"></label>
+        <input asp-for="CostOfOperation" />
+        <span asp-validation-for="CostOfOperation" class="text-danger"></span>
+
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+
+        <label asp-for="PatientId"></label>
+        <select asp-for="PatientId" asp-items="ViewBag.Patients">
+            <option value="">-- Select Patient --</option>
+        </select>
+
+        <label asp-for="DoctorId"></label>
+        <select asp-for="DoctorId" asp-items="ViewBag.Doctors">
+            <option value="">-- Select Doctor --</option>
+        </select>
+
+        <label asp-for="NurseId"></label>
+        <select asp-for="NurseId" asp-items="ViewBag.Nurses">
+            <option value="">-- Select Nurse --</option>
+        </select>
+
+        <label asp-for="RoomId"></label>
+        <select asp-for="RoomId" asp-items="ViewBag.Rooms">
+            <option value="">-- Select Room --</option>
+        </select>
+
+        <label asp-for="Status"></label>
+        <select asp-for="Status"
+                asp-items="Html.GetEnumSelectList<MedicalPark.Models.Status>()">
+            <option value="">-- Select Status --</option>
+        </select>
+
+        <button type="submit" class="btn">Save</button>
+        <a asp-action="IndexAdmin" class="btn">Cancel</a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

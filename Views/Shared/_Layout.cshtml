@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MedicalPark</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="mp-navbar">
+        <a class="mp-navbar__brand" asp-controller="Home" asp-action="Index">
+            <span class="mp-navbar__logo"><i class="fas fa-heart-pulse"></i></span>
+            MedicalPark
+        </a>
+        <div class="mp-navbar__actions">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <div class="header__userNav">
+                    <div class="header__userNavAvatar"
+                         style="background-image: url('https://ui-avatars.com/api/?name=@Uri.EscapeDataString(User.Identity.Name ?? "U")&background=2563eb&color=fff&size=80');"
+                         aria-label="@User.Identity.Name's avatar">
+                    </div>
+                    <div class="dropdown-menu">
+                        <a asp-controller="Account" asp-action="Profile"><i class="fas fa-user me-2"></i>Profile</a>
+                        <form asp-controller="Account" asp-action="Logout" method="post" style="margin:0;">
+                            <button type="submit"><i class="fas fa-sign-out-alt me-2"></i>Logout</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        </div>
+    </nav>
+
+    <div class="container">
+        <main role="main" class="pb-4">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

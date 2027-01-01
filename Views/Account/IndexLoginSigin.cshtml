@@ -1,0 +1,26 @@
+﻿@{
+    ViewData["Title"] = "Welcome";
+}
+
+<section class="mp-hero">
+    <div class="mp-hero__badge"><i class="fas fa-stethoscope"></i> Healthcare Platform</div>
+    <h1 class="page-title">Welcome to MedicalPark</h1>
+    <p class="mp-lead">Please login or sign up to access your account</p>
+</section>
+
+<div class="row text-center">
+    <div class="col-md-6 mb-4">
+        <a href="@Url.Action("Login", "Auth")" class="option-box">
+            <i class="fas fa-sign-in-alt"></i>
+            <h5>Login</h5>
+            <p>Enter your existing account</p>
+        </a>
+    </div>
+    <div class="col-md-6 mb-4">
+        <a href="@Url.Action("SendVerificationCode", "Account")" class="option-box">
+            <i class="fas fa-user-plus"></i>
+            <h5>Sign Up</h5>
+            <p>Create a new account</p>
+        </a>
+    </div>
+</div>

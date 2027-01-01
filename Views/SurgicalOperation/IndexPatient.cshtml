@@ -1,0 +1,51 @@
+
+<div class="container py-2 text-end">
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
+</div>
+@model IEnumerable<MedicalPark.Models.SurgicalOperation>
+
+<div class="container">
+        <h1><i class="fas fa-syringe"></i> Surgical Operations</h1>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Operation Name</th>
+                    <th>Start Time</th>
+                    <th>Duration (mins)</th>
+                    <th>Cost</th>
+                    <th>Status</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Nurse</th>
+                    <th>Room</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td>@item.OperationStartTime.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@item.DurationInMinutes</td>
+                        <td>$@item.CostOfOperation</td>
+                        <td>@item.Status</td>
+                        <td>@item.PatientName</td>
+                        <td>@item.DoctorName</td>
+                        <td>@item.NurseName</td>
+                        <td>@item.RoomName</td>
+                        <td>@item.Description</td>
+                        @if (User.IsInRole("Patient"))
+                        {
+                            <td class="actions">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary"><i class="fas fa-eye"></i></a>
+
+                        </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>

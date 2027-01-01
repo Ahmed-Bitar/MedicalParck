@@ -1,0 +1,20 @@
+@model MedicalPark.Models.Prescription
+
+<h2>Prescription Details</h2>
+
+<div class="details-container">
+    <div class="detail-item">
+        <strong>Patient Name:</strong> @Model.PatientName
+    </div>
+    <div class="detail-item">
+        <strong>Doctor Name:</strong> @Model.DoctorName
+    </div>
+    <div class="detail-item">
+        <strong>Sickness:</strong> @Model.Sickness
+    </div>
+    <div class="detail-item">
+        <strong>Medicals Name:</strong> @Model.MedicalsName
+    </div>
+
+    <a asp-action="DoctorIndex" class="btn btn-back">Back to List</a>
+</div>

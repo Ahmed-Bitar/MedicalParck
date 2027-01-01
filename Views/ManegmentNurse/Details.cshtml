@@ -1,0 +1,32 @@
+@model MedicalPark.Models.Nurse
+@{
+    ViewData["Title"] = "Nurse Details";
+}
+
+<div class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="text-start mb-1">Nurse Details</h1>
+            <p class="text-muted mb-0">Review the nurse's profile information</p>
+        </div>
+        <a asp-controller="UserManegment" asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back to Employees</a>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><h4><i class="fas fa-user-nurse me-2"></i> @Model.Name</h4></div>
+        <div class="card-body">
+            <dl class="row mb-4">
+                <dt class="col-sm-3">Full Name</dt><dd class="col-sm-9">@Model.Name</dd>
+                <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd>
+                <dt class="col-sm-3">Phone Number</dt><dd class="col-sm-9">@Model.PhoneNumber</dd>
+                <dt class="col-sm-3">Gender</dt><dd class="col-sm-9">@Model.Gender</dd>
+                <dt class="col-sm-3">Salary</dt><dd class="col-sm-9">$@Model.Salary</dd>
+                <dt class="col-sm-3">User Type</dt><dd class="col-sm-9">@Model.UserType</dd>
+            </dl>
+            <div class="d-flex flex-wrap gap-2">
+                <a asp-action="EditNurse" asp-route-id="@Model.Id" class="btn btn-primary"><i class="fas fa-pen"></i> Edit Nurse</a>
+                <a asp-controller="UserManegment" asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>

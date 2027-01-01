@@ -1,0 +1,20 @@
+@model MedicalPark.Models.Appointment
+
+<a href="@Url.Action("Index", "Appointment")" class="btn btn-secondary" >Back</a>
+
+<div class="form-container">
+    <h1>Edit Appointment</h1>
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="form-group">
+            <label for="Rendezvous">Rendezvous Date</label>
+            <input asp-for="Rendezvous" type="datetime-local" />
+        </div>
+        <div class="form-group">
+            <label for="Sickness">Sickness</label>
+            <textarea asp-for="Sickness"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Update</button>
+        <a href="@Url.Action("Index", "Appointment")" class="btn btn-secondary" style="margin-left:10px;">Back</a>
+    </form>
+</div>

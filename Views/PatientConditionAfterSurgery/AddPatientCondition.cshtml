@@ -1,0 +1,41 @@
+@model MedicalPark.Models.PatientConditionAfterSurgery
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Add Patient Condition";
+}
+
+<div class="form-container" style="max-width:600px">
+    <div class="mp-form-icon"><i class="fas fa-notes-medical"></i></div>
+    <h3>Add Patient Condition</h3>
+
+    <form asp-action="AddPatientCondition" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="PatientId" />
+        <input type="hidden" name="operationId" value="@ViewBag.OperationId" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Status" class="form-label"></label>
+            <select asp-for="Status" asp-items="ViewBag.StatusList" class="form-select">
+                <option value="">-- Select Status --</option>
+            </select>
+            <span asp-validation-for="Status" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Notes" class="form-label"></label>
+            <textarea asp-for="Notes" class="form-control" rows="4" placeholder="Optional notes..."></textarea>
+            <span asp-validation-for="Notes" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save</button>
+            <a asp-action="Details" asp-route-id="@ViewBag.OperationId" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

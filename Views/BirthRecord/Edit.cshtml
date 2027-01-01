@@ -1,0 +1,83 @@
+@model BirthRecord
+@{
+    ViewData["Title"] = "Edit Birth Record";
+}
+
+<div class="form-container" style="max-width:780px">
+    <div class="mp-form-icon"><i class="fas fa-baby"></i></div>
+    <h3>Edit Birth Record</h3>
+
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <div class="row">
+            <div class="col-md-6 form-group mb-3">
+                <label asp-for="Name" class="form-label">Record / Baby Name</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group mb-3">
+                <label asp-for="FatherName" class="form-label">Father Name</label>
+                <input asp-for="FatherName" class="form-control" />
+                <span asp-validation-for="FatherName" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group mb-3">
+                <label asp-for="PatientId" class="form-label">Mother (Patient)</label>
+                <select asp-for="PatientId" asp-items="ViewBag.Patients" class="form-select"></select>
+            </div>
+            <div class="col-md-6 form-group mb-3">
+                <label asp-for="DoctorId" class="form-label">Doctor</label>
+                <select asp-for="DoctorId" asp-items="ViewBag.Doctors" class="form-select"></select>
+            </div>
+            <div class="col-md-6 form-group mb-3">
+                <label asp-for="NurseId" class="form-label">Nurse</label>
+                <select asp-for="NurseId" asp-items="ViewBag.Nurses" class="form-select"></select>
+            </div>
+            <div class="col-md-6 form-group mb-3">
+                <label asp-for="RoomId" class="form-label">Room</label>
+                <select asp-for="RoomId" asp-items="ViewBag.Rooms" class="form-select"></select>
+            </div>
+            <div class="col-md-6 form-group mb-3">
+                <label asp-for="OperationStartTime" class="form-label">Birth Date & Time</label>
+                <input asp-for="OperationStartTime" type="datetime-local" class="form-control" />
+            </div>
+            <div class="col-md-6 form-group mb-3">
+                <label asp-for="DurationInMinutes" class="form-label">Duration (minutes)</label>
+                <input asp-for="DurationInMinutes" type="number" min="1" class="form-control" />
+            </div>
+            <div class="col-md-4 form-group mb-3">
+                <label asp-for="BirthWeight" class="form-label">Birth Weight (g)</label>
+                <input asp-for="BirthWeight" type="number" min="1" class="form-control" />
+            </div>
+            <div class="col-md-4 form-group mb-3">
+                <label asp-for="BirthLength" class="form-label">Birth Length (cm)</label>
+                <input asp-for="BirthLength" type="number" min="1" class="form-control" />
+            </div>
+            <div class="col-md-4 form-group mb-3">
+                <label asp-for="NewbornCondition" class="form-label">Newborn Condition</label>
+                <select asp-for="NewbornCondition" asp-items="Html.GetEnumSelectList<NewbornCondition>()" class="form-select"></select>
+            </div>
+            <div class="col-md-6 form-group mb-3">
+                <label asp-for="CostOfOperation" class="form-label">Delivery Cost</label>
+                <input asp-for="CostOfOperation" type="number" min="0" class="form-control" />
+            </div>
+            <div class="col-md-6 form-group mb-3">
+                <label asp-for="Status" class="form-label">Status</label>
+                <select asp-for="Status" asp-items="Html.GetEnumSelectList<MedicalPark.Models.Status>()" class="form-select"></select>
+            </div>
+            <div class="col-12 form-group mb-3">
+                <label asp-for="Description" class="form-label">Notes</label>
+                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Update</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

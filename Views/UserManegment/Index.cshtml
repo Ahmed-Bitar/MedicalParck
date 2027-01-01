@@ -1,0 +1,75 @@
+@using MedicalPark.Models
+@model IEnumerable<ApplicationUser>
+@{
+    ViewData["Title"] = "Employee Management";
+}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+        <h1 class="text-start mb-1">Employee Management</h1>
+        <p class="text-muted mb-0">Manage hospital staff accounts and profiles</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
+        <a asp-action="CreateDoctorAndNurs" class="btn btn-primary"><i class="fas fa-user-plus"></i> Add New Employee</a>
+        <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+            <button type="submit" class="btn btn-danger"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </form>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Role</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var employee in Model)
+                {
+                    <tr>
+                        <td>@employee.Id</td>
+                        <td>@employee.UserName</td>
+                        <td>@employee.Name</td>
+                        <td>@employee.Email</td>
+                        <td>@employee.PhoneNumber</td>
+                        <td><span class="badge rounded-pill text-bg-light border">@employee.UserType</span></td>
+                        <td class="actions-cell">
+                            <div class="action-buttons">
+                                @if (employee.UserType == "Doctor")
+                                {
+                                    <a asp-controller="ManegmentDoctor" asp-action="EditDoctor" asp-route-id="@employee.Id" class="btn btn-primary">Edit Doctor</a>
+                                    <a asp-controller="ManegmentDoctor" asp-action="Details" asp-route-id="@employee.Id" class="btn">Details</a>
+                                }
+                                else if (employee.UserType == "Admin")
+                                {
+                                    <a asp-controller="ManegmentAdmin" asp-action="EditAdmin" asp-route-id="@employee.Id" class="btn btn-primary">Edit Admin</a>
+                                    <a asp-controller="ManegmentAdmin" asp-action="Details" asp-route-id="@employee.Id" class="btn">Details</a>
+                                }
+                                else if (employee.UserType == "Nurse")
+                                {
+                                    <a asp-controller="ManegmentNurse" asp-action="EditNurse" asp-route-id="@employee.Id" class="btn btn-primary">Edit Nurse</a>
+                                    <a asp-controller="ManegmentNurse" asp-action="Details" asp-route-id="@employee.Id" class="btn">Details</a>
+                                }
+                                <a asp-action="Delete" asp-route-id="@employee.Id" class="btn btn-danger">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr><td colspan="7" class="text-center py-5 text-muted">No employees found.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

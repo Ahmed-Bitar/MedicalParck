@@ -1,0 +1,33 @@
+@model MedicalPark.Models.Prescription
+
+@{
+    ViewData["Title"] = "Create Prescription";
+}
+
+<a href="@Url.Action("DoctorIndex", "Prescriptions")" class="btn btn-secondary" >Back</a>
+
+<div class="form-container">
+    <h2>Create Prescription</h2>
+
+    <form asp-action="Create" method="post">
+        <div class="form-group">
+            <label for="AppointmentID">Select Appointment</label>
+            <select id="AppointmentID" name="AppointmentID">
+                @foreach (var appointment in ViewBag.Appointments as IEnumerable<Appointment>)
+                {
+                    <option value="@appointment.Id">@appointment.Patient.Name - @appointment.Doctor.Name</option>
+                }
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="MedicalsName">Sickness Description</label>
+            <textarea id="MedicalsName" name="MedicalsName" rows="4" placeholder="Enter sickness description..."></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">Create Prescription</button>
+            <a href="@Url.Action("DoctorIndex", "Prescriptions")" class="btn btn-secondary">Back to List</a>
+        </div>
+    </form>
+</div>

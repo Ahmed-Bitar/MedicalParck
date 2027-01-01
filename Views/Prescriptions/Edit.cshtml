@@ -1,0 +1,14 @@
+@model MedicalPark.Models.Prescription
+
+<a href="@Url.Action("DoctorIndex", "Prescriptions")" class="btn btn-secondary" >Back</a>
+
+<h2>Edit Prescription</h2>
+<form asp-action="Edit" method="post">
+
+    <div class="form-group">
+        <label for="MedicalsName">MedicalsName</label>
+        <textarea id="MedicalsName" name="MedicalsName" class="form-control" placeholder="Describe the MedicalsName"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Prescription</button>
+</form>

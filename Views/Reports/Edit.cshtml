@@ -1,0 +1,104 @@
+@model MedicalPark.Models.Report
+
+<a href="@Url.Action("UserIndex", "Reports")" class="btn btn-secondary" style="">Back</a>
+
+<div class="container mt-5">
+    <h1 class="text-center">Edit Report</h1>
+    <form method="post">
+        <div class="form-group">
+            <label for="ReportTypes">Report Type:</label>
+            <select id="ReportTypes" name="ReportTypes" class="form-control">
+                <option value="@Report.ReportType.PatientReportType">Patient Report</option>
+                <option value="@Report.ReportType.StaffReportType">Staff Report</option>
+                <option value="@Report.ReportType.ManagementReportType">Management Report</option>
+                <option value="@Report.ReportType.EmergencyReportType">Emergency Report</option>
+                <option value="@Report.ReportType.VisitorReportType">Visitor Report</option>
+            </select>
+        </div>
+
+        <div id="patientReportTypes" class="form-group" style="display: none;">
+            <label for="PatientReport">Patient Report Type:</label>
+            <select id="PatientReport" name="PatientReport" class="form-control">
+                <option value="@Report.PatientReportType.MedicalError">Medical Error</option>
+                <option value="@Report.PatientReportType.PoorService">Poor Service</option>
+                <option value="@Report.PatientReportType.MedicineShortage">Medicine Shortage</option>
+                <option value="@Report.PatientReportType.AppointmentDelay">Appointment Delay</option>
+                <option value="@Report.PatientReportType.CleanlinessIssues">Cleanliness Issues</option>
+            </select>
+        </div>
+
+        <div id="staffReportTypes" class="form-group" style="display: none;">
+            <label for="StaffReport">Staff Report Type:</label>
+            <select id="StaffReport" name="StaffReport" class="form-control">
+                <option value="@Report.StaffReportType.WorkplaceIncidents">Workplace Incidents</option>
+                <option value="@Report.StaffReportType.EquipmentIssues">Equipment Issues</option>
+                <option value="@Report.StaffReportType.StaffShortage">Staff Shortage</option>
+            </select>
+        </div>
+
+        <div id="managementReportTypes" class="form-group" style="display: none;">
+            <label for="ManagementReport">Management Report Type:</label>
+            <select id="ManagementReport" name="ManagementReport" class="form-control">
+                <option value="@Report.ManagementReportType.InfrastructureProblems">Infrastructure Problems</option>
+                <option value="@Report.ManagementReportType.DataTampering">Data Tampering</option>
+                <option value="@Report.ManagementReportType.SecurityViolations">Security Violations</option>
+            </select>
+        </div>
+
+        <div id="emergencyReportTypes" class="form-group" style="display: none;">
+            <label for="EmergencyReport">Emergency Report Type:</label>
+            <select id="EmergencyReport" name="EmergencyReport" class="form-control">
+                <option value="@Report.EmergencyReportType.MassInjuries">Mass Injuries</option>
+                <option value="@Report.EmergencyReportType.EmergencyShortage">Emergency Shortage</option>
+            </select>
+        </div>
+
+        <div id="visitorReportTypes" class="form-group" style="display: none;">
+            <label for="VisitorReport">Visitor Report Type:</label>
+            <select id="VisitorReport" name="VisitorReport" class="form-control">
+                <option value="@Report.VisitorReportType.VisitorComplaints">Visitor Complaints</option>
+                <option value="@Report.VisitorReportType.VisitingHoursIssues">Visiting Hours Issues</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="Description">Description:</label>
+            <textarea id="Description" name="Description" class="form-control"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var reportTypeSelect = document.getElementById('ReportTypes');
+        var patientReportDiv = document.getElementById('patientReportTypes');
+        var staffReportDiv = document.getElementById('staffReportTypes');
+        var managementReportDiv = document.getElementById('managementReportTypes');
+        var emergencyReportDiv = document.getElementById('emergencyReportTypes');
+        var visitorReportDiv = document.getElementById('visitorReportTypes');
+
+        reportTypeSelect.addEventListener('change', function () {
+            patientReportDiv.style.display = 'none';
+            staffReportDiv.style.display = 'none';
+            managementReportDiv.style.display = 'none';
+            emergencyReportDiv.style.display = 'none';
+            visitorReportDiv.style.display = 'none';
+
+            if (reportTypeSelect.value == '@Report.ReportType.PatientReportType') {
+                patientReportDiv.style.display = 'block';
+            } else if (reportTypeSelect.value == '@Report.ReportType.StaffReportType') {
+                staffReportDiv.style.display = 'block';
+            } else if (reportTypeSelect.value == '@Report.ReportType.ManagementReportType') {
+                managementReportDiv.style.display = 'block';
+            } else if (reportTypeSelect.value == '@Report.ReportType.EmergencyReportType') {
+                emergencyReportDiv.style.display = 'block';
+            } else if (reportTypeSelect.value == '@Report.ReportType.VisitorReportType') {
+                visitorReportDiv.style.display = 'block';
+            }
+        });
+
+        reportTypeSelect.dispatchEvent(new Event('change'));
+    });
+</script>

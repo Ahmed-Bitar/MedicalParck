@@ -1,0 +1,28 @@
+﻿@model MedicalPark.Models.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="form-container">
+    <i class="fas fa-user-circle mp-form-icon"></i>
+    <h3 class="page-title">Welcome Back</h3>
+    <p class="mp-lead" style="margin-bottom:1.5rem;">Sign in to access your account</p>
+    <form asp-action="Login" method="post">
+        <div class="form-group">
+            <label asp-for="Email">Email Address</label>
+            <input asp-for="Email" class="form-control" placeholder="you@example.com" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Password">Password</label>
+            <input asp-for="Password" class="form-control" type="password" placeholder="Enter your password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn-blue">Sign In</button>
+    </form>
+    <a href="@Url.Action("SendVerificationCode", "Account")">Don't have an account? Register here</a>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}

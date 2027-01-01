@@ -1,0 +1,37 @@
+@{
+    ViewData["Title"] = "Create Employee Account";
+}
+
+<div class="text-center mb-4">
+    <span class="mp-hero__badge"><i class="fas fa-hospital"></i> Staff management</span>
+    <h1>Create New Account</h1>
+    <p class="lead">Choose the type of account you want to create</p>
+</div>
+
+<div class="row justify-content-center g-4 mt-2">
+    <div class="col-md-6 col-lg-4">
+        <a href="@Url.Action("SendVerificationCodeForDoctor", "ManegmentDoctor")" class="option-box">
+            <i class="fas fa-user-doctor"></i>
+            <h4>Create Doctor Account</h4>
+            <p>Register a new doctor profile</p>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <a href="@Url.Action("SendVerificationCodeNurse", "ManegmentNurse")" class="option-box">
+            <i class="fas fa-user-nurse"></i>
+            <h4>Create Nurse Account</h4>
+            <p>Register a new nurse profile</p>
+        </a>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <a href="@Url.Action("SendVerificationCodeForAdmin", "ManegmentAdmin")" class="option-box">
+            <i class="fas fa-user-shield"></i>
+            <h4>Create Admin Account</h4>
+            <p>Register a new administrator profile</p>
+        </a>
+    </div>
+</div>
+
+<div class="text-center mt-4">
+    <a asp-controller="UserManegment" asp-action="Index" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back to Employees</a>
+</div>

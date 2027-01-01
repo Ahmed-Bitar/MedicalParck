@@ -1,0 +1,17 @@
+@model MedicalPark.Models.SurgicalOperation
+
+<div class="container">
+        <h1><i class="fa-solid fa-info-circle"></i> Operation Details</h1>
+
+        <div class="field"><strong>Name:</strong> @Model.Name</div>
+        <div class="field"><strong>Date:</strong> @Model.OperationStartTime.ToString("yyyy-MM-dd")</div>
+        <div class="field"><strong>Description:</strong> @Model.Description</div>
+        <div class="field"><strong>Cost:</strong> @Model.CostOfOperation.ToString("C")</div>
+        <div class="field"><strong>Patient:</strong> @Model.PatientName</div>
+        <div class="field"><strong>Doctor:</strong> @Model.DoctorName</div>
+        <div class="field"><strong>Nurse:</strong> @Model.NurseName</div>
+        <div class="field"><strong>Room:</strong> @Model.RoomName</div>
+        <div class="field"><strong>Status:</strong> @Model.Status</div>
+
+        <a href="@Url.Action("IndexAdmin")" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Back to list</a>
+    </div>

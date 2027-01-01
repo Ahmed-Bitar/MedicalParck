@@ -1,0 +1,51 @@
+@model IEnumerable<MedicalPark.Models.Prescription>
+
+<div class="container">
+    <h1>Prescriptions</h1>
+
+    @if (User.IsInRole("Doctor"))
+    {
+        <div class="text-right">
+            <a asp-action="Create" class="btn btn-secondary">+ Create Prescription</a>
+        </div>
+    }
+
+    <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Back</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Doctor</th>
+                <th>Patient</th>
+                <th>Sickness</th>
+                <th>Medical Name</th>
+                <th>Created Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var prescription in Model)
+            {
+                <tr>
+                    <td>@prescription.Id</td>
+                    <td>@prescription.DoctorName</td>
+                    <td>@prescription.PatientName</td>
+                    <td>@prescription.Sickness</td>
+                    <td>@prescription.MedicalsName</td>
+                    <td>@prescription.CreatedDate.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        @if (User.IsInRole("Doctor"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@prescription.Id" class="btn btn-edit">Edit</a>
+                            <a asp-action="Details" asp-route-id="@prescription.Id" class="btn btn-details">Details</a>
+                            <form asp-action="DeleteConfirmed" asp-route-id="@prescription.Id" method="post" class="btn btn-DeleteConfirmed">
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

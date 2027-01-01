@@ -1,0 +1,30 @@
+@{
+    ViewData["Title"] = "Patient Management";
+}
+
+<div class="container py-2 text-end">
+    <a asp-controller="Account" asp-action="IndexLoginSigin" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
+</div>
+
+
+<section class="mp-hero">
+    <h1 class="page-title">Patient Management</h1>
+    <p class="mp-lead">Manage patient-related resources from the dashboard</p>
+</section>
+
+<div class="row text-center">
+    <div class="col-md-6 mb-4">
+        <a asp-controller="MedicalRecords" asp-action="PatientIndex" class="option-box">
+            <i class="fas fa-notes-medical"></i>
+            <h5>Medical Records</h5>
+            <p>View your medical history</p>
+        </a>
+    </div>
+    <div class="col-md-6 mb-4">
+        <a asp-controller="Appointment" asp-action="PatientIndex" class="option-box">
+            <i class="fas fa-calendar-alt"></i>
+            <h5>Appointments</h5>
+            <p>Schedule and view appointments</p>
+        </a>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+@model MedicalPark.Models.Appointment
+
+<div class="delete-container">
+    <h1>Delete Appointment</h1>
+    <p>Are you sure you want to delete this appointment?</p>
+    <p><strong>@Model.DoctorName</strong> with <strong>@Model.PatientName</strong> on <strong>@Model.Rendezvous.ToString("yyyy-MM-dd HH:mm")</strong></p>
+    <form asp-action="PatientDelete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-delete">Delete</button>
+        <a asp-action="Index" class="btn btn-cancel">Cancel</a>
+        <a href="@Url.Action("PatientIndex", "Appointment")" class="btn btn-back">Back</a>
+    </form>
+</div>

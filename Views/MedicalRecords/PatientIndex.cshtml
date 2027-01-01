@@ -1,0 +1,38 @@
+@model IEnumerable<IGrouping<string,MedicalPark.Models.MedicalRecord>>
+
+<a href="@Url.Action("Index", "Home")" class="btn btn-secondary" >Back</a>
+
+<div class="container mt-5">
+    <h2>Medical Records</h2>
+
+ 
+
+    <table>
+        <thead>
+            <tr>
+                <th>Patient Name</th>
+                <th>Doctor Names</th>
+                <th>Medical Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var group in Model)
+            {
+                var firstRecord = group.First();
+                var doctorNames = string.Join(", ", group.Select(g => g.DoctorName).Distinct());
+                var medicals = string.Join(", ", group.Select(g => g.Medicals).Distinct());
+
+                <tr>
+                    <td>@firstRecord.PationName</td>
+                    <td>@doctorNames</td>
+                    <td>@medicals</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@firstRecord.Id" class="btn btn-details">Details</a> |
+                       
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

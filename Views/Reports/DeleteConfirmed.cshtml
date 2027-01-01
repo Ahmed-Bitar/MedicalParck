@@ -1,0 +1,11 @@
+@model MedicalPark.Models.Report
+
+<div class="delete-container">
+    <h1>Delete Report</h1>
+    <p>Are you sure you want to delete this report?</p>
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-delete">Delete</button>
+        <a asp-action="UserIndex" class="btn btn-cancel">Cancel</a>
+    </form>
+</div>

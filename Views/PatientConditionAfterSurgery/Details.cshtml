@@ -1,0 +1,88 @@
+@model MedicalPark.Models.SurgicalOperation
+
+@{
+    Layout = "_Layout"; 
+    ViewData["Title"] = "Surgical Operation Details";
+}
+
+<div class="container py-2 text-end">
+    <a asp-controller="SurgicalOperation" asp-action="IndexAdmin" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
+</div>
+
+
+<div class="container">
+    <h2><i class="fa fa-procedures"></i> Operation Details: @Model.Name</h2>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert-error">@TempData["Error"]</div>
+    }
+
+    <table>
+        <tr>
+            <th>Patient</th>
+            <td>@Model.PatientName</td>
+        </tr>
+        <tr>
+            <th>Doctor</th>
+            <td>@Model.DoctorName</td>
+        </tr>
+        <tr>
+            <th>Nurse</th>
+            <td>@Model.NurseName</td>
+        </tr>
+        <tr>
+            <th>Room</th>
+            <td>@Model.RoomName</td>
+        </tr>
+        <tr>
+            <th>Start Time</th>
+            <td>@Model.OperationStartTime.ToString("yyyy-MM-dd HH:mm")</td>
+        </tr>
+        <tr>
+            <th>Duration (minutes)</th>
+            <td>@Model.DurationInMinutes</td>
+        </tr>
+        <tr>
+            <th>Cost</th>
+            <td>@Model.CostOfOperation $</td>
+        </tr>
+        <tr>
+            <th>Discharged</th>
+            <td>@(Model.IsPatientDischarged ? "Yes" : "No")</td>
+        </tr>
+    </table>
+
+    <h3>Patient Conditions After Surgery</h3>
+
+    @if (Model.PatientConditions == null || !Model.PatientConditions.Any())
+    {
+        <p>No condition records found.</p>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var condition in Model.PatientConditions.OrderByDescending(c => c.Date))
+                {
+                    <tr>
+                        <td>@condition.Date.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@condition.Status.ToString()</td>
+                        <td>@condition.Notes</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <a asp-action="AddPatientCondition" asp-route-operationId="@Model.Id" class="btn-primary">
+        <i class="fa fa-plus-circle"></i> Add Patient Condition
+    </a>
+</div>

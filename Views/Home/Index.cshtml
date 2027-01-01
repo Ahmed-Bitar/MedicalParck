@@ -1,0 +1,191 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<section class="mp-hero">
+    <div class="mp-hero__badge"><i class="fas fa-hospital"></i> Hospital Management</div>
+    <h1 class="page-title">Welcome to MedicalPark</h1>
+    <p class="mp-lead">Manage your hospital resources with ease</p>
+</section>
+
+<div class="row text-center">
+    @if (User.IsInRole("Patient"))
+    {
+        <div class="col-md-4 col-sm-6 col-12">
+            <a asp-controller="MedicalRecords" asp-action="PatientIndex" class="card-box">
+                <div class="icon-wrapper"><i class="fas fa-notes-medical fa-2x"></i></div>
+                <div class="content-wrapper">
+                    <h5>Medical Records</h5>
+                    <p>Access your medical history</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4 col-sm-6 col-12">
+            <a asp-controller="Prescriptions" asp-action="PatientIndex" class="card-box">
+                <div class="icon-wrapper"><i class="fas fa-file-prescription fa-2x"></i></div>
+                <div class="content-wrapper">
+                    <h5>Prescriptions</h5>
+                    <p>View your prescriptions</p>
+                </div>
+            </a>
+        </div>
+    }
+    @if (User.IsInRole("Doctor"))
+    {
+        <div class="col-md-4 col-sm-6 col-12">
+            <a asp-controller="Prescriptions" asp-action="DoctorIndex" class="card-box">
+                <div class="icon-wrapper"><i class="fas fa-file-prescription fa-2x"></i></div>
+                <div class="content-wrapper">
+                    <h5>Prescriptions</h5>
+                    <p>Manage prescriptions</p>
+                </div>
+            </a>
+        </div>
+    }
+    @if (User.IsInRole("Admin") || User.IsInRole("Doctor") || User.IsInRole("Nurse"))
+    {
+        <div class="col-md-4 col-sm-6 col-12">
+            <a asp-controller="MedicalRecords" asp-action="Index" class="card-box">
+                <div class="icon-wrapper"><i class="fas fa-notes-medical fa-2x"></i></div>
+                <div class="content-wrapper">
+                    <h5>Medical Records</h5>
+                    <p>Access medical records</p>
+                </div>
+            </a>
+        </div>
+    }
+    @if (User.IsInRole("Hospital Manager"))
+    {
+        <div class="col-md-4 col-sm-6 col-12">
+            <a asp-controller="UserManegment" asp-action="Index" class="card-box">
+                <div class="icon-wrapper"><i class="fas fa-user-md fa-2x"></i></div>
+                <div class="content-wrapper">
+                    <h5>User Management</h5>
+                    <p>View and manage employees</p>
+                </div>
+            </a>
+        </div>
+    }
+    @if (User.IsInRole("Doctor") || User.IsInRole("Admin") || User.IsInRole("Nurse"))
+    {
+        <div class="col-md-4 col-sm-6 col-12">
+            <a asp-controller="Appointment" asp-action="Index" class="card-box">
+                <div class="icon-wrapper"><i class="fas fa-calendar-alt fa-2x"></i></div>
+                <div class="content-wrapper">
+                    <h5>Appointments</h5>
+                    <p>Schedule and view appointments</p>
+                </div>
+            </a>
+        </div>
+    }
+    @if (User.IsInRole("Patient"))
+    {
+        <div class="col-md-4 col-sm-6 col-12">
+            <a asp-controller="Appointment" asp-action="PatientIndex" class="card-box">
+                <div class="icon-wrapper"><i class="fas fa-calendar-alt fa-2x"></i></div>
+                <div class="content-wrapper">
+                    <h5>Appointments</h5>
+                    <p>Schedule and view appointments</p>
+                </div>
+            </a>
+        </div>
+    }
+    @if (User.IsInRole("Hospital Manager"))
+    {
+        <div class="col-md-4 col-sm-6 col-12">
+            <a asp-controller="Reports" asp-action="Index" class="card-box">
+                <div class="icon-wrapper"><i class="fas fa-chart-bar fa-2x"></i></div>
+                <div class="content-wrapper">
+                    <h5>Reports</h5>
+                    <p>Review hospital reports</p>
+                </div>
+            </a>
+        </div>
+    }
+    @if (User.IsInRole("Admin") || User.IsInRole("Doctor") || User.IsInRole("Patient") || User.IsInRole("Nurse"))
+    {
+        <div class="col-md-4 col-sm-6 col-12">
+            <a asp-controller="Reports" asp-action="UserIndex" class="card-box">
+                <div class="icon-wrapper"><i class="fas fa-flag fa-2x"></i></div>
+                <div class="content-wrapper">
+                    <h5>Reports</h5>
+                    <p>Submit and view your reports</p>
+                </div>
+            </a>
+        </div>
+    }
+    @if (User.IsInRole("Admin") || User.IsInRole("Doctor") || User.IsInRole("Nurse"))
+    {
+        <div class="col-md-4 col-sm-6 col-12">
+            <a asp-controller="SurgicalOperation" asp-action="IndexAdmin" class="card-box">
+                <div class="icon-wrapper"><i class="fas fa-procedures fa-2x"></i></div>
+                <div class="content-wrapper">
+                    <h5>Surgical Operations</h5>
+                    <p>Manage surgical operations</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4 col-sm-6 col-12">
+            <a asp-controller="BirthRecord" asp-action="Index" class="card-box">
+                <div class="icon-wrapper"><i class="fas fa-baby fa-2x"></i></div>
+                <div class="content-wrapper">
+                    <h5>Birth Records</h5>
+                    <p>Manage newborn delivery records</p>
+                </div>
+            </a>
+        </div>
+    }
+    @if (User.IsInRole("Admin") || User.IsInRole("Hospital Manager") || User.IsInRole("Doctor"))
+    {
+        <div class="col-md-4 col-sm-6 col-12">
+            <a asp-controller="Invoice" asp-action="Index" class="card-box">
+                <div class="icon-wrapper"><i class="fas fa-file-invoice-dollar fa-2x"></i></div>
+                <div class="content-wrapper">
+                    <h5>Invoices</h5>
+                    <p>Manage billing and invoices</p>
+                </div>
+            </a>
+        </div>
+    }
+    @if (User.IsInRole("Admin") || User.IsInRole("Hospital Manager") || User.IsInRole("Doctor") || User.IsInRole("Nurse"))
+    {
+        <div class="col-md-4 col-sm-6 col-12">
+            <a asp-controller="Room" asp-action="Index" class="card-box">
+                <div class="icon-wrapper"><i class="fas fa-door-open fa-2x"></i></div>
+                <div class="content-wrapper">
+                    <h5>Rooms</h5>
+                    <p>Availability and sterilization</p>
+                </div>
+            </a>
+        </div>
+    }
+    @if (User.IsInRole("Patient"))
+    {
+        <div class="col-md-4 col-sm-6 col-12">
+            <a asp-controller="SurgicalOperation" asp-action="IndexPatient" class="card-box">
+                <div class="icon-wrapper"><i class="fas fa-procedures fa-2x"></i></div>
+                <div class="content-wrapper">
+                    <h5>Surgical Operations</h5>
+                    <p>View your operations</p>
+                </div>
+            </a>
+        </div>
+    }
+</div>
+
+<footer class="footer">
+    <div class="container text-center">
+        <h5>Quick Links</h5>
+        <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a asp-controller="Home" asp-action="Privacy">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+        </ul>
+        <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        </div>
+        <div class="footer-copyright">&copy; 2027 MedicalPark. All Rights Reserved.</div>
+    </div>
+</footer>
